@@ -1,15 +1,16 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import RecipeCard from '../Components/RecipeCard';
+import useLoading from '../Hooks/useLoading';
 
 function Home() {
   const [recipes,setRecipes] = useState([]);//intially empty rhega jab recipes aayengi re render hoga ,esko use es liye kiye hae so that only data me recipes nakal ke store kr le
   const[total,setTotal]=useState(0);
-   const[loading,setLoading]=useState(true);
+  const{loading,startLoading,stopLoading}=useLoading();
    const[errorMsg,setErrorMsg]=useState("");
    const[searchQuery,setSearchQuery] = useState("");
   async function fetchRecipes(skipCount,query) {
-    setLoading(true);
+    startLoading();
     try {
       let url = `https://dummyjson.com/recipes?limit=6&skip=${skipCount}`;
       if(query) {
@@ -22,7 +23,7 @@ function Home() {
     } catch (error) {
       setErrorMsg("Please try again later.");
     }
-    setLoading(false);
+    stopLoading();
   }
    useEffect(()=>{
     fetchRecipes(0);
